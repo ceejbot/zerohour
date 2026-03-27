@@ -1,0 +1,16 @@
+[package]
+name = "zerohour-provider"
+version = "0.1.0"
+description = "CredentialProvider trait for lease-based credential access in AI agent tools"
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+async-trait = "0.1"
+secrecy = { version = "0.10", features = ["serde"] }
+thiserror = "2"
+tokio = { version = "1", features = ["sync", "rt"] }
+uuid = { version = "1", features = ["v7"] }
+zerolease = { path = "../../../zerolease" }

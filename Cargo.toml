@@ -1,0 +1,19 @@
+[workspace]
+package.authors = ["C J Silverio <ceejceej@gmail.com>"]
+package.edition = "2024"
+package.license = "Apache-2.0"
+package.repository = "https://github.com/ceejbot/zerohour"
+resolver = "3"
+members = ["crates/zerohour-provider", "crates/zerohour-spike"]
+
+[workspace.lints.rust]
+unsafe_code = { level = "deny", priority = 0 }
+future_incompatible = { level = "deny", priority = 1 }
+rust_2018_idioms = { level = "warn", priority = 2 }
+trivial_casts = { level = "warn", priority = 3 }
+trivial_numeric_casts = { level = "warn", priority = 4 }
+unused_lifetimes = { level = "warn", priority = 5 }
+unused_qualifications = { level = "warn", priority = 6 }
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
