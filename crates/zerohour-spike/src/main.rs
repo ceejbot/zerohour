@@ -8,6 +8,7 @@
 //! 5. Guard drop triggers lease revocation and memory zeroization
 //! 6. Wrong domain access is rejected at the vault level
 
+#[allow(dead_code)] // Trait methods and variants mirror Zeroclaw's API shape
 mod tool;
 
 use std::sync::Arc;
@@ -53,7 +54,11 @@ async fn main() -> anyhow::Result<()> {
     tracing_subscriber::fmt()
         .with_env_filter(
             tracing_subscriber::EnvFilter::try_from_default_env()
-                .unwrap_or_else(|_| "zerohour_spike=info,zerolease=info".parse().unwrap()),
+                .unwrap_or_else(|_| {
+                    "zerohour_spike=info,zerolease=info"
+                        .parse()
+                        .expect("hardcoded filter string is valid")
+                }),
         )
         .init();
 

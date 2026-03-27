@@ -17,3 +17,10 @@ unused_qualifications = { level = "warn", priority = 6 }
 
 [workspace.lints.clippy]
 unwrap_used = "deny"
+
+[profile.release]
+lto = true        # Enable full link-time optimization
+codegen-units = 1 # Single codegen unit for better optimization
+opt-level = 3     # Maximum optimization
+strip = true      # Strip symbols for smaller binary
+panic = "abort"   # Smaller binary, no unwinding
